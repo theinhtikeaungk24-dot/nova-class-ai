@@ -82,7 +82,7 @@ Instructions:
 7. If you cannot determine the answer, say so honestly in the detected language."""
 
     response = client_ai.models.generate_content(
-        model="gemini-2.5-flash-lite",
+        model="gemini-3.5-flash-lite",
         contents=prompt
     )
     return response.text

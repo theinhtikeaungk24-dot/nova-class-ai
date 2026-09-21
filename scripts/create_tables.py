@@ -29,6 +29,21 @@ tables = {
         )
     """,
 
+    # 퀴즈용 문제 은행 (/quiz/generate, /quiz/check 에서 사용)
+    "question_bank": """
+        CREATE TABLE IF NOT EXISTS question_bank (
+            id          INT AUTO_INCREMENT PRIMARY KEY,
+            question    TEXT         NOT NULL,
+            opt1        VARCHAR(500) NOT NULL,
+            opt2        VARCHAR(500) NOT NULL,
+            opt3        VARCHAR(500) NOT NULL,
+            opt4        VARCHAR(500) NOT NULL,
+            correct_ans TINYINT      NOT NULL COMMENT '정답 번호 (1~4)',
+            section     VARCHAR(50)  NOT NULL,
+            created_at  DATETIME     DEFAULT CURRENT_TIMESTAMP
+        )
+    """,
+
     # TOPIK 문제 (구조화된 형식)
     "topik_questions": """
         CREATE TABLE IF NOT EXISTS topik_questions (

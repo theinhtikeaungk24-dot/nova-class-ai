@@ -24,7 +24,7 @@ def call_gemini(prompt, retries=4, base_delay=8):
     last_err = None
     for attempt in range(retries):
         try:
-            return client_ai.models.generate_content(model="gemini-2.5-flash-lite", contents=prompt)
+            return client_ai.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
         except Exception as e:
             last_err = e
             if "503" in str(e) or "UNAVAILABLE" in str(e):

@@ -43,7 +43,7 @@ Reply ONLY with comma-separated correct answer numbers (1-based).
 Example for 5 questions: 2,1,4,3,1
 Your answer:"""
 
-    res = client_ai.models.generate_content(model="gemini-2.5-flash-lite", contents=prompt)
+    res = client_ai.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
     digits = [d.strip() for d in res.text.strip().split(",")]
     for i, q in enumerate(questions):
         if i < len(digits) and digits[i] in ["1","2","3","4"]:
@@ -97,7 +97,7 @@ STRICT RULES:
 - Use patterns: -아/어야 하다, -ㄹ수록, -는 바람에, 만큼, -(으)므로, -도록, -는 한, etc.
 - Make all 4 options plausible but only ONE correct"""
 
-    res = client_ai.models.generate_content(model="gemini-2.5-flash-lite", contents=prompt)
+    res = client_ai.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
     return parse_questions(res.text.strip())
 
 
