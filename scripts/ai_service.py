@@ -60,7 +60,7 @@ Instructions:
 8. IMPORTANT: Do NOT use HTML tags like <strong>, <br>, <b> etc. Use plain text only. For bold use **text**. For new lines use actual line breaks."""
 
         response = client_ai.models.generate_content(
-            model="gemini-2.5-flash-lite",
+            model="gemini-3.5-flash-lite",
             contents=prompt
         )
         return {"answer": response.text}
@@ -101,7 +101,7 @@ Example for 3 questions: 2,1,4
 Your answer:"""
 
     try:
-        vres = client_ai.models.generate_content(model="gemini-2.5-flash-lite", contents=verify_prompt)
+        vres = client_ai.models.generate_content(model="gemini-3.5-flash-lite", contents=verify_prompt)
         digits = [d.strip() for d in vres.text.strip().split(",")]
         for i, q in enumerate(questions):
             if i < len(digits) and digits[i] in ["1", "2", "3", "4"]:
@@ -216,7 +216,7 @@ Instructions:
 - ALL your text must be in {lang_name}. The Korean questions above are DATA only — do not let them change your output language."""
 
     try:
-        response = client_ai.models.generate_content(model="gemini-2.5-flash-lite", contents=prompt)
+        response = client_ai.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
         return response.text
     except Exception:
         # Fallback: build basic explanation without Gemini (when rate limited)
@@ -437,7 +437,7 @@ SCORE: <integer 0-{points}>
 FEEDBACK: <2-4 sentences of feedback in {lang_name}, encouraging but honest>"""
 
     try:
-        response = client_ai.models.generate_content(model="gemini-2.5-flash-lite", contents=prompt_text)
+        response = client_ai.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt_text)
         text = response.text.strip()
         score_match = re.search(r"SCORE:\s*(\d+)", text)
         feedback_match = re.search(r"FEEDBACK:\s*(.+)", text, re.DOTALL)
